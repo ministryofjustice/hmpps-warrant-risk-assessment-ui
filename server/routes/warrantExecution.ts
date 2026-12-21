@@ -112,7 +112,7 @@ export default function warrantExecutionRoutes(
 
     // always use number from NDelius if available and fall back to saved one
     if (signAndSendDetails?.responsibleOfficer.telephoneNumber != null) {
-      warrantRiskAssessment.responsibleOfficerTelephoneNumer = signAndSendDetails.responsibleOfficer.telephoneNumber
+      warrantRiskAssessment.responsibleOfficerTelephoneNumber = signAndSendDetails.responsibleOfficer.telephoneNumber
     }
     if (signAndSendDetails?.responsibleOfficer.name != null) {
       warrantRiskAssessment.responsibleOfficerFullName = formatTitleAndFullName(
@@ -223,7 +223,7 @@ export default function warrantExecutionRoutes(
     }
 
     const displayCustomNumber = signAndSendDetails?.responsibleOfficer.telephoneNumber == null
-    const phoneNumber = req.body.telephoneNumberInput ?? warrantRiskAssessment.responsibleOfficerTelephoneNumer
+    const phoneNumber = req.body.telephoneNumberInput ?? warrantRiskAssessment.responsibleOfficerTelephoneNumber
     if (displayCustomNumber) {
       if (phoneNumber?.length > 35) {
         errorMessages.phoneNumber = {
@@ -231,7 +231,7 @@ export default function warrantExecutionRoutes(
         }
       }
     } else if (signAndSendDetails?.responsibleOfficer.telephoneNumber != null) {
-      warrantRiskAssessment.responsibleOfficerTelephoneNumer = signAndSendDetails.responsibleOfficer.telephoneNumber
+      warrantRiskAssessment.responsibleOfficerTelephoneNumber = signAndSendDetails.responsibleOfficer.telephoneNumber
     }
     if (signAndSendDetails?.responsibleOfficer.name != null) {
       warrantRiskAssessment.responsibleOfficerFullName = formatTitleAndFullName(
@@ -259,7 +259,7 @@ export default function warrantExecutionRoutes(
         errorMessages,
       )
       if (displayCustomNumber) {
-        workAddressContext.warrantRiskAssessment.responsibleOfficerTelephoneNumer = phoneNumber
+        workAddressContext.warrantRiskAssessment.responsibleOfficerTelephoneNumber = phoneNumber
       }
       if (req.body.alternateAddress != null) {
         workAddressContext.alternateAddressOptions = workAddressContext.alternateAddressOptions.map(option => ({
@@ -281,7 +281,7 @@ export default function warrantExecutionRoutes(
     }
 
     if (displayCustomNumber) {
-      warrantRiskAssessment.responsibleOfficerTelephoneNumer = phoneNumber
+      warrantRiskAssessment.responsibleOfficerTelephoneNumber = phoneNumber
     }
 
     if (req.body.action === 'clear-signature') {

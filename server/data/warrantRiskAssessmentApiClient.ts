@@ -193,7 +193,7 @@ export interface WarrantRiskAssessment {
   completedDate: ZonedDateTime
   signOnOffice: WarrantRiskAssessmentAddress
   titleAndFullName: string
-  dateOfLetter: string
+  dateOfForm: string
   sheetSentBy: string
   telephoneNumber: string
   signature: string
@@ -212,7 +212,6 @@ export interface WarrantRiskAssessment {
   misuseDrugsAndAlcohol: boolean | null
   postalAddress: WarrantRiskAssessmentAddress | null | undefined
   dateOfBirth: string | null | undefined
-  prisonNumber: string
   workAddress: WarrantRiskAssessmentAddress | null
   basicDetailsSaved: boolean
   signAndSendSaved: boolean
@@ -225,7 +224,7 @@ export interface WarrantRiskAssessment {
   riskAssessmentSaved: boolean
   riskSummarySaved: boolean
   responsibleOfficerFullName: string
-  responsibleOfficerTelephoneNumer: string
+  responsibleOfficerTelephoneNumber: string
   terminated: boolean
   terminatedUnterminatedDate: Date
 }

@@ -72,7 +72,7 @@ export default function checkYourAnswersRoutes(
       )
     } else {
       warrantRiskAssessment.completedDate = ZonedDateTime.now(ZoneId.of('Europe/London'))
-      warrantRiskAssessment.dateOfLetter = new Date().toISOString()
+      warrantRiskAssessment.dateOfForm = new Date().toISOString()
       await warrantRiskAssessmentApiClient.updateWarrantRiskAssessment(
         warrantRiskAssessmentId,
         warrantRiskAssessment,
@@ -100,7 +100,7 @@ export default function checkYourAnswersRoutes(
       warrantRiskAssessment.riskToPolice?.trim().length > 0 &&
       warrantRiskAssessment.responsibleOfficerFullName?.trim().length > 0 &&
       warrantRiskAssessment.probationArea?.trim().length > 0 &&
-      warrantRiskAssessment.responsibleOfficerTelephoneNumer?.trim().length > 0 &&
+      warrantRiskAssessment.responsibleOfficerTelephoneNumber?.trim().length > 0 &&
       warrantRiskAssessment.workAddress != null &&
       warrantRiskAssessment.signature?.trim().length > 0
     )
