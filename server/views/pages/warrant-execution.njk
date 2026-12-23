@@ -160,7 +160,7 @@
                 isPageHeading: false
               },
               id: "telephoneNumberInput",
-              value: warrantRiskAssessment.responsibleOfficerTelephoneNumer,
+              value: warrantRiskAssessment.responsibleOfficerTelephoneNumber,
               classes: "govuk-input--width-30",
               name: "telephoneNumberInput",
               errorMessage: {
@@ -169,7 +169,7 @@
             }) }}
             {% else %}
               <h2 class="govuk-heading-m">Telephone number</h2>
-              <p id="telephoneNumber">{{ warrantRiskAssessment.responsibleOfficerTelephoneNumer }}</p>
+              <p id="telephoneNumber">{{ warrantRiskAssessment.responsibleOfficerTelephoneNumber }}</p>
           {% endif %}
 
           {% if warrantRiskAssessment.signature == null %}
