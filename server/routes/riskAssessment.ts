@@ -29,7 +29,6 @@ export default function riskAssessmentRoutes(
   const riskGroups = [
     { label: 'Risk to children', group: 'Children' },
     { label: 'Risk to known adult', group: 'Known Adult' },
-    { label: 'Risk to prisoners', group: 'Prisoners' },
     { label: 'Risk to staff', group: 'Staff' },
     { label: 'Risk to public', group: 'Public' },
   ]
@@ -309,7 +308,7 @@ export default function riskAssessmentRoutes(
   function generatePoliceInfo(risks: AllRoshRisk): DisplayField[] {
     const risk = risks.summary?.riskInCommunity
     if (risk != null) {
-      return generateRiskLevelFields(risk)
+      return generateRiskLevelFields(risk, false)
     }
     return []
   }
@@ -368,18 +367,20 @@ export default function riskAssessmentRoutes(
     }
 
     if (riskInCommunity != null) {
-      displayFields.push({ label: 'Risk in community', value: '' }, ...generateRiskLevelFields(riskInCommunity))
+      displayFields.push({ label: 'Risk in community', value: '' }, ...generateRiskLevelFields(riskInCommunity, false))
     }
 
     if (riskInCustody != null) {
-      displayFields.push({ label: 'Risk in custody', value: '' }, ...generateRiskLevelFields(riskInCustody))
+      displayFields.push({ label: 'Risk in custody', value: '' }, ...generateRiskLevelFields(riskInCustody, true))
     }
 
     return displayFields
   }
 
-  function generateRiskLevelFields(risk: Partial<Record<string, string[]>>): DisplayField[] {
-    return riskGroups.map(({ label, group }) => ({
+  function generateRiskLevelFields(risk: Partial<Record<string, string[]>>, includePrisoners: boolean): DisplayField[] {
+    const groups = includePrisoners ? [...riskGroups, { label: 'Risk to prisoners', group: 'Prisoners' }] : riskGroups
+
+    return groups.map(({ label, group }) => ({
       label,
       value: toRiskValueString(Object.entries(risk).find(([_, people]) => people?.includes(group))?.[0]),
     }))
