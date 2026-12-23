@@ -59,9 +59,9 @@
             "riskMitigationFactors": "Giving offender therapy in X will reduce the risk",
             "analysisOfRiskFactors": "If offender in situation X the risk can be higher",
             "riskInCommunity": {
-              "HIGH": ["Children", "Public", "Known Adult"],
+              "HIGH": ["Children", "Known Adult"],
               "MEDIUM": ["Staff"],
-              "LOW": ["Prisoners"]
+              "LOW": ["Public"]
             },
             "riskInCustody": {
               "HIGH": ["Known Adult"],
@@ -489,9 +489,9 @@
             "riskMitigationFactors": "Giving offender therapy in X will reduce the risk",
             "analysisOfRiskFactors": "If offender in situation X the risk can be higher",
             "riskInCommunity": {
-              "HIGH": ["Children", "Public", "Known Adult"],
+              "HIGH": ["Children", "Known Adult"],
               "MEDIUM": ["Staff"],
-              "LOW": ["Prisoners"]
+              "LOW": ["Public"]
             },
             "riskInCustody": {
               "HIGH": ["Known Adult"],

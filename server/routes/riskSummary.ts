@@ -25,7 +25,6 @@ export default function riskSummaryRoutes(
   const riskGroups = [
     { label: 'Risk to children', group: 'Children' },
     { label: 'Risk to known adult', group: 'Known Adult' },
-    { label: 'Risk to prisoners', group: 'Prisoners' },
     { label: 'Risk to staff', group: 'Staff' },
     { label: 'Risk to public', group: 'Public' },
   ]
@@ -196,7 +195,7 @@ export default function riskSummaryRoutes(
   function generateStaffInfo(risks: AllRoshRisk): DisplayField[] {
     const risk = risks.summary?.riskInCommunity
     if (risk != null) {
-      return generateRiskLevelFields(risk, ['Risk to known adult', 'Risk to prisoners', 'Risk to staff'])
+      return generateRiskLevelFields(risk, ['Risk to known adult', 'Risk to staff'])
     }
     return []
   }
